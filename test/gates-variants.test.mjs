@@ -1,7 +1,7 @@
 // test/gates-variants.test.mjs — the dual build's gates driven through every branch they can FAIL
 // on: D10, D11, and D6's restatement as the lite contract.
 //
-// The point of this file is not that the gates pass on today's index.html; `node scripts/verify.mjs`
+// The point of this file is not that the gates pass on today's index-lite.html; `node scripts/verify.mjs`
 // says that, every run. The point is the other direction. D10 is a NEGATIVE manifest and D11 is a
 // provenance check, and both of them pass trivially on a page that happens not to contain anything
 // interesting — which is exactly the shape of gate that rots into a no-op without anyone noticing,
@@ -187,7 +187,7 @@ test('D11 FAILS when the claim lives only in the banner and never on the page', 
 });
 
 test('D11 FAILS when METHODOLOGY §0 no longer quotes a claim verbatim', () => {
-  const doc = `## 0. Honesty statement\n\nindex.html and index-full.html.\n\n> ${VARIANTS.lite.claim}\n\n> ${VARIANTS.full.claim}\n\n## 1. Next\n`;
+  const doc = `## 0. Honesty statement\n\nindex-lite.html and index.html.\n\n> ${VARIANTS.lite.claim}\n\n> ${VARIANTS.full.claim}\n\n## 1. Next\n`;
   assert.equal(run({ ...base({ full: {} }), methodologyText: doc }).D11.pass, true);
   // one word changed in the document copy — the drift this clause exists to catch
   const drifted = doc.replace('quantized tiers', 'quantised tiers');
@@ -206,7 +206,7 @@ test('D11 FAILS when §0 quotes the sentences but names neither artifact', () =>
 test('D11 FAILS when the quote sits OUTSIDE §0 — the couplings.mjs scoping lesson', () => {
   /* The P1 red team's finding on the limitations register, transposed: a sentence found somewhere
      in a 3,500-line document is not a sentence the section carries. */
-  const doc = `## 0. Honesty statement\n\nindex.html and index-full.html.\n\n> ${VARIANTS.full.claim}\n\n`
+  const doc = `## 0. Honesty statement\n\nindex-lite.html and index.html.\n\n> ${VARIANTS.full.claim}\n\n`
     + `## 9. Elsewhere\n\n> ${VARIANTS.lite.claim}\n`;
   const g = run({ ...base({ full: {} }), methodologyText: doc });
   assert.equal(g.D11.pass, false);

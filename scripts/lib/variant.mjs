@@ -26,7 +26,7 @@
 //   INERTNESS. A source containing no `@only:` marker at all compiles to the same bytes under
 //   every variant. That is the v3 identity constraint (§0.4a) applied to the build itself: the
 //   variant axis must be inert at legacy settings, so `--variant=lite` over today's src/shell.html
-//   reproduces today's index.html. Markers are removed in BOTH directions — the kept variant does
+//   reproduces today's index-lite.html. Markers are removed in BOTH directions — the kept variant does
 //   not carry its own `@only:` comments into the artifact — which is what makes that true.
 //
 //   ORDER. Stripping runs BEFORE the shell's <script> blocks are compiled. A full-only <script>
@@ -123,7 +123,7 @@ export class VariantError extends Error {
 export const VARIANTS = {
   lite: {
     name: 'lite',
-    out: 'index.html',
+    out: 'index-lite.html',
     regions: ['data', 'taxonomy', 'policy', 'engine', 'ring'],
     budgets: { total: 625 * 1024, app: 410 * 1024, appCore: 361 * 1024, modelCode: 57 * 1024, ring: 20 * 1024,
       blocks: { gto: 11 * 1024, ev: 12 * 1024, skill: 4 * 1024, topn: 5 * 1024, calib: 6 * 1024, ring: 11 * 1024 } },
@@ -190,7 +190,7 @@ export const VARIANTS = {
   },
   full: {
     name: 'full',
-    out: 'index-full.html',
+    out: 'index.html',
     regions: ['data', 'taxonomy', 'policy', 'engine', 'eq', 'ring'],
     budgets: { total: 695 * 1024, app: 410 * 1024, appCore: 361 * 1024, modelCode: 57 * 1024, eq: 73 * 1024, ring: 20 * 1024,
       blocks: { gto: 11 * 1024, ev: 12 * 1024, skill: 4 * 1024, topn: 5 * 1024, calib: 6 * 1024, ring: 11 * 1024 } },

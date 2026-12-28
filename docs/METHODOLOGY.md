@@ -40,15 +40,15 @@ reproduce byte-for-byte with the baseline shipped, while the EV surface beside i
 display-only by gate **I34**'s quarantine for as long as limitation 18 stands. One solved heads-up
 tree, beside a heuristic that does all of the deciding, is the whole of it.
 
-**The claim each artifact makes — and the two artifacts do not make the same one.** v3 ships two
-builds from one source (§9.11): `index.html`, the lite artifact, and `index-full.html`, the full
+**The claim each artifact makes — and the two artifacts do not make the same one.** RUNDOWN ships two
+builds from one source (§9.11). `index-lite.html` is the lite artifact and `index.html` is the full
 one. They differ by exactly one payload, so they are owed exactly one sentence each, and these are
 the two:
 
-> **`index.html`** — a self-contained offline page: the measured model, the scored grid, and the
+> **`index-lite.html`** — a self-contained offline page: the measured model, the scored grid, and the
 > equilibrium baseline as quantized tiers with none of the strategies they came from
 >
-> **`index-full.html`** — a self-contained offline page: the measured model, the scored grid, the
+> **`index.html`** — a self-contained offline page: the measured model, the scored grid, the
 > same quantized baseline tiers, and in data/equilibrium.json the solved strategies behind them
 
 Each page carries its own sentence **twice** — in the provenance banner at the top of the file, and
@@ -2769,7 +2769,7 @@ that `--check` will not let it drift from**, and the same page plus a 70 KB solv
 **654 KB**.
 
 **From v3 P1 that sentence is per-artifact, and it is grep-gated rather than proof-read.** The dual
-build (V3-PLAN §5.3) ships *lite* as `index.html` and *full* as `index-full.html`; each artifact
+build (V3-PLAN §5.3) ships *lite* as `index-lite.html` and *full* as `index.html`; each artifact
 carries exactly one honesty sentence, and gate **D11** asserts both directions — that an artifact
 carries its own claim, **and that it carries none of the others'**. "One artifact wearing the other's
 claim sentence" is the named failure mode, and it is the one a copy-paste between two shells

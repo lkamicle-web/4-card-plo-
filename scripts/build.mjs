@@ -111,7 +111,7 @@ const die = (msg) => { console.error(`build: ${msg}`); process.exit(1); };
 
    The third row is why the loop is worth writing today, and the second is why it is worth writing
    BEFORE the full artifact exists: the day P3 lands `data/equilibrium.json`, this loop starts
-   demanding `index-full.html` with no edit to it. It arms itself. */
+   demanding `index.html` with no edit to it. It arms itself. */
 if (CHECK_ONLY && flag('variant') === null && flag('out') === null) {
   const relRoot = (p) => relative(ROOT, p);
   const eqPath = resolve(ROOT, flag('eq') || 'data/equilibrium.json');
@@ -152,11 +152,11 @@ if (CHECK_ONLY && flag('variant') === null && flag('out') === null) {
   process.exit(failed.length ? 1 : 0);
 }
 
-/* --- the dual build (docs/V3-PLAN.md §5.2/§5.3/§9; S-D prototype).
-   `lite` is the default, and that is a decision rather than an alphabetical accident: lite is the
-   non-negotiable artifact (locked 4.2), so a bare `node scripts/build.mjs` must keep producing it
-   at index.html exactly as it did before this flag existed. */
-const VARIANT_NAME = flag('variant') || 'lite';
+/* The default build produces the Full page served at the site root.
+   Use --variant=lite to regenerate the smaller download at index-lite.html.
+   The old index-full.html URL is a redirect maintained separately from the generated pages.
+   The unqualified --check above still verifies both builds. */
+const VARIANT_NAME = flag('variant') || 'full';
 if (!VARIANT_NAMES.includes(VARIANT_NAME)) {
   die(`--variant=${VARIANT_NAME} is not a variant — known variants are ${VARIANT_NAMES.join(', ')}`);
 }

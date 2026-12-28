@@ -1093,7 +1093,7 @@ export function build(ctx) {
       if (MODEL_META_CORE_BUDGET !== 13 * 1024) bad.push(`model.json's metaCore sub-budget is ${(MODEL_META_CORE_BUDGET / 1024).toFixed(1)}K, not the 13K no v4 raise touches`);
       if (MODEL_SUB_BUDGETS.skill !== 1 * 1024) bad.push(`D6's model.json skill sub-budget is ${MODEL_SUB_BUDGETS.skill / 1024}K, not the 1K it was reserved at`);
     }
-    for (const f of ['index.html', 'index-full.html']) {
+    for (const { out: f } of Object.values(VARIANTS)) {
       const p = resolve(ROOT, f);
       if (!existsSync(p)) { bad.push(`${f} is not built`); continue; }
       const txt = readFileSync(p, 'utf8');

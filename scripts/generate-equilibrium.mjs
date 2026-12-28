@@ -7,7 +7,7 @@
 //                            constants, per-node frequencies, exploitability, wall time, the
 //                            matrix's provenance and validation residuals, the HU coverage map.
 //                            Gate D9 owns its byte budget; the `@inject:eq` region carries it into
-//                            index-full.html.
+//                            index.html.
 //
 //   model.baselineTiers      the SHARED-CORE block — per (pos, node, cell) baseline tiers,
 //                            quantized at `baselineQuant`, ≤ 12 KB, D6's named sub-budget. Written

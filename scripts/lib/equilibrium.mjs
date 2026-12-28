@@ -17,7 +17,7 @@
 //                             frequencies; the payoff `source` and the label DERIVED from it; the
 //                             cap list; the solver constants; the matrix's provenance and the
 //                             validation residuals; the HU coverage map. Injected into
-//                             index-full.html through the `@inject:eq` region, gated by D9.
+//                             index.html through the `@inject:eq` region, gated by D9.
 //
 //   model.baselineTiers       THE SHARED CORE (§5.3's one allowed addition, ≤ 12 KB, D6's named
 //                             sub-budget). Per (pos, node, cell) baseline tiers, QUANTIZED, so that
@@ -60,6 +60,7 @@ import { fileURLToPath } from 'node:url';
 import {
   CAPS, CONSTANTS, ITER_CAP, PREFLOP_POT_BB, solveHU, labelFor,
 } from './cfr.mjs';
+import { VARIANTS } from './variant.mjs';
 import { RESULT_KEYS } from './payoff.mjs';
 import { ARTIFACT as MATRIX_ARTIFACT, BOARDS, SEEDS } from './checkdown-matrix.mjs';
 import { NODES, nestChain, seatsFor } from './policy.mjs';
@@ -353,7 +354,7 @@ export function shippedSurfaces(opts = {}) {
   if (modelText) addModel('data/model.json', JSON.parse(modelText));
   const eqText = read(ARTIFACT);
   if (eqText) addEq(ARTIFACT, JSON.parse(eqText));
-  for (const page of opts.pages || ['index.html', 'index-full.html']) {
+  for (const page of opts.pages || Object.values(VARIANTS).map(v => v.out)) {
     const text = read(page);
     if (text === null) continue;
     addModel(page, pageModel(text));

@@ -140,7 +140,8 @@ const TODAY = {
      embedded `1213`. 19 - 2 - 2 + 2 = 17. NO ceiling moved and none needed to: `modelCode` reads
      57,484 B against the 57 KB (58,368 B) cap S5 paid for, 884 B under it, and the ring payload's
      +2 B lands against 20 KB of artifact budget holding 18.2 K. A MEASUREMENT, not a decision. */
-  total: 633873, app: 415348, appCore: 415348 - 46179, modelCode: 57484,
+  // Lite now names its own download and the two strategy depths available in Full.
+  total: 633872, app: 415347, appCore: 415347 - 46179, modelCode: 57484,
   blocks: { gto: 10241, ev: 11403, skill: 3532, topn: 4844, calib: 5313, ring: 10846 },
 };
 const loosened = (over) => ({ ...VARIANTS.lite.budgets, ...over });
@@ -339,7 +340,7 @@ test('readPageCeilings passes on the tree as it stands, for both artifacts, and 
   }
   const absent = readPageCeilings({ artifacts: { lite: null, full: null } });
   assert.equal(absent.problems.length, 2);
-  assert.match(absent.problems[0], /there is no index\.html .* fail closed/);
+  assert.match(absent.problems[0], /there is no index-lite\.html .* fail closed/);
   const fake = readPageCeilings({ artifacts: { lite: '<html>not a build</html>', full: null } });
   assert.match(fake.problems[0], /^lite: the ceilings cannot be measured/);
 });

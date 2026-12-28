@@ -120,7 +120,7 @@ export const EXPECTED_IDS = [
   // reason: 53 stays a strict prefix of 55, so the P2 report diffs against this one as two added
   // rows rather than as a re-ordering. It sits AFTER D10/D11 rather than beside I35 and D6 where
   // subject would put it, because the rule keeping those two last now describes this family too —
-  // it reads artifacts (data/equilibrium.json, index-full.html) produced by a step outside the
+  // it reads artifacts (data/equilibrium.json, index.html) produced by a step outside the
   // runner. Both gates are P3's: I36's anchors are asserted on the SHIPPED tiers, and D9 sets
   // full's byte budgets from the first payload that ever existed to measure.
   'I36', 'D9',

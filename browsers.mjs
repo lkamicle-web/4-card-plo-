@@ -89,7 +89,7 @@ const ENGINES = String(flag('engines', 'chromium,firefox,webkit')).split(',').ma
 // ---------------------------------------------------------------------------
 /* THE PER-VARIANT LOOP — smoke.mjs's idiom, verbatim in shape, and NEW AT P3.
    Until P3 only one artifact was ever built, so `browsers.mjs` defaulted to lite
-   and that was every artifact there was. P3 builds `index-full.html` for real,
+   and that was every artifact there was. P3 builds `index.html` for real,
    and a browser harness that checks one of two shipped pages reports a fact
    about the repository that is only half true — the same argument §5.3 makes
    for the per-variant smoke run, which S-D measured as non-optional because a

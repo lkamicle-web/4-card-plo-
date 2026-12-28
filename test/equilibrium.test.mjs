@@ -508,7 +508,7 @@ test('D9 FAILS when the payload outgrows its budget', () => {
 });
 
 test('D9 FAILS when the full page outgrows its own tripwire, or is not built at all', () => {
-  const over = run({ fullBytes: VARIANTS.full.budgets.total + 1, fullText: readFileSync(resolve(ROOT, 'index-full.html'), 'utf8') });
+  const over = run({ fullBytes: VARIANTS.full.budgets.total + 1, fullText: readFileSync(resolve(ROOT, 'index.html'), 'utf8') });
   assert.equal(over.D9.pass, false);
   assert.match(over.D9.detail, /over its \d+ KB budget/);
   const missing = run({ fullBytes: null, fullText: null });
@@ -517,7 +517,7 @@ test('D9 FAILS when the full page outgrows its own tripwire, or is not built at 
 });
 
 test('D9 FAILS when the page carries a different payload from the file — a budget on a ghost', () => {
-  const stale = readFileSync(resolve(ROOT, 'index-full.html'), 'utf8')
+  const stale = readFileSync(resolve(ROOT, 'index.html'), 'utf8')
     .replace(EQ.meta.contentHash, 'f'.repeat(64));
   const g = run({ fullText: stale });
   assert.equal(g.D9.pass, false);
@@ -539,8 +539,8 @@ test('shippedSurfaces finds a constants block, a cap list and a label on every a
   const where = (rows) => rows.map(([w]) => w);
   assert.ok(where(s.constants).includes('data/model.json constants.solver'));
   assert.ok(where(s.constants).includes(`${ARTIFACT} constants`));
+  assert.ok(where(s.constants).includes('index-lite.html constants.solver'));
   assert.ok(where(s.constants).includes('index.html constants.solver'));
-  assert.ok(where(s.constants).includes('index-full.html constants.solver'));
   assert.ok(where(s.capLists).includes(`${ARTIFACT} caps`));
   assert.ok(where(s.labels).includes('data/model.json baselineTiers'));
   assert.ok(where(s.labels).includes(`${ARTIFACT} payoff`));
@@ -561,8 +561,8 @@ test('solverBlock is cfr.mjs\'s CONSTANTS and nothing else, anchors included', (
 });
 
 test('pageModel and pageEquilibrium read the built artifacts back', () => {
-  const lite = readFileSync(resolve(ROOT, 'index.html'), 'utf8');
-  const full = readFileSync(resolve(ROOT, 'index-full.html'), 'utf8');
+  const lite = readFileSync(resolve(ROOT, 'index-lite.html'), 'utf8');
+  const full = readFileSync(resolve(ROOT, 'index.html'), 'utf8');
   assert.equal(pageModel(lite).meta.hash, MODEL.meta.hash);
   assert.equal(pageModel(full).meta.hash, MODEL.meta.hash);
   assert.equal(pageEquilibrium(lite), null, 'lite carries no equilibrium payload (D10)');

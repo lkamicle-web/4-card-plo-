@@ -66,10 +66,10 @@ fallback metrics so it is pixel-identical with fonts blocked.
 hand class with live example hands, and every **?** in the left rail defines the number next to
 it — including the Δ-pin colour mode and the rest of the display controls.
 
-**GitHub Pages:** the repo is Pages-ready as-is. Settings → Pages → *Deploy from a branch* →
-root of your default branch. `index.html` is the whole site; `src/`, `data/`, `scripts/` and
-`test/` are there for people who want to read, audit or regenerate what is in it, not for the
-page to load.
+**[Open RUNDOWN Full](https://lkamicle-web.github.io/4-card-plo-/)** for the default 100 BB
+and optional 40 BB comparison. [Lite](https://lkamicle-web.github.io/4-card-plo-/index-lite.html)
+uses the same 100 BB solve with frequencies rounded to percentage points. The old
+`index-full.html` link forwards to Full.
 
 ---
 
@@ -192,8 +192,8 @@ the one default that moved — the villain profile, now ON at load — got its o
   an axis with an exact price, `s/(1+2s)`, and a 7-point premium held constant and flagged (I44).
   And the villain profile is on by default (I43), so the page opens on measured opponents rather
   than random ones.
-- **Two artifacts from one source.** `index.html` is the lite page, 583.9 KB; `index-full.html`
-  is the same page plus `data/equilibrium.json` — the solved strategies — at 653.7 KB. Each
+- **Two artifacts from one source.** Full (`index.html`) includes the solved strategies in
+  `data/equilibrium.json`. Lite (`index-lite.html`) uses the compact baseline in the shared model. Each
   carries its own one-sentence claim in its banner and on screen, gates **D10/D11** grep both
   pages for it, and `node scripts/build.mjs --check` fails a stale artifact byte for byte.
 - **An equilibrium baseline, and a vs-GTO colour mode.** A CFR+ solve of a **heads-up** five-node
@@ -404,7 +404,7 @@ Node ≥ 22, **zero npm dependencies** anywhere in the repo — stdlib only (`no
 node scripts/generate-data.mjs          # enumerate, measure, derive, emit data/model.json
 node scripts/verify.mjs                 # 69 gates: D1-D13 (no D3), V1-V6, B, I1-I16, I18-I52 (no I17, no I45)
 node scripts/build.mjs                  # compile src/shell.html -> index.html
-node scripts/build.mjs --variant=full   # ... and index-full.html, the same page plus the solver payload
+node scripts/build.mjs --variant=lite   # generate index-lite.html
 node --test test/*.test.mjs             # evaluator, taxonomy and policy unit tests
 node smoke.mjs                          # headless browser gate (Playwright, if installed)
 ```
@@ -457,15 +457,15 @@ and CSS are shipped as authored.
 
 ```bash
 $EDITOR src/shell.html                  # markup, CSS, app JS — with the comments
-node scripts/build.mjs                  # regenerate index.html
-node scripts/build.mjs --check          # exit 1 if index.html is stale; prints which input drifted
+node scripts/build.mjs                  # regenerate Full at index.html
+node scripts/build.mjs --variant=lite   # regenerate index-lite.html
+node scripts/build.mjs --check          # check both pages for stale inputs
 ```
 
 The artifact opens with a banner naming the source and its hash, so a page you found on its own
 still tells you where it came from. `--check` rebuilds in memory and compares, which catches a
 shell edited without a rebuild, a regenerated model, a changed policy — or a hand-edit of
-`index.html` itself. Commit both files: `src/shell.html` is the source of record and `index.html`
-is what a user downloads and what GitHub Pages serves.
+`index.html` itself. Commit the source and both generated pages. GitHub Pages serves Full at the root.
 
 `--no-minify` emits the JavaScript verbatim, which is the control build the correctness harness
 diffs against. `--source=` and `--out=` move either end elsewhere.
@@ -473,8 +473,9 @@ diffs against. `--source=` and `--out=` move either end elsewhere.
 ## Repo layout
 
 ```
-index.html              GENERATED — the lite artifact, the whole product in one offline file
-index-full.html         GENERATED — the same page plus data/equilibrium.json (the solved strategies)
+index.html              Full with solved strategies (generated)
+index-lite.html         Lite with the compact baseline (generated)
+index-full.html         Redirect for existing Full links
 src/shell.html          the hand-authored source of BOTH pages: markup, CSS, app JS
 data/
   model.json            committed generator output (the measured grid and the constants)
@@ -493,7 +494,7 @@ scripts/
                         fixtures · payoff · measurement · depth · env · couplings · baseline
                         solver · skill · ev · subcell · calibration · variants · ring
                         ring-artifact
-  build.mjs             compiles src/shell.html + model + policy -> index.html (--variant=full
+  build.mjs             compiles src/shell.html + model + policy -> index.html (--variant=lite
                         for the second artifact; --check for a byte-for-byte staleness test)
   lib/                  eval5 · taxonomy · mc · villains · villain-range · policy · equity-ref
                         payoff · cfr · equilibrium · ring · skill · variant · block-census

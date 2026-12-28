@@ -2288,17 +2288,17 @@ function seatsBefore(pos) { return POSITIONS.slice(0, POSITIONS.indexOf(pos)); }
    gates between them. */
 /* @only:lite */
 var ARTIFACT = {
-  name: 'lite', file: 'index.html', other: 'index-full.html',
+  name: 'lite', file: 'index-lite.html', other: 'index.html',
   /* ONE unbroken literal, deliberately over the file's line width: jsmin preserves literals but
      does not fold concatenation, so a sentence split across two of them reaches the artifact with
      a quote and a plus inside it and the grep gate stops seeing it. */
   claim: 'a self-contained offline page: the measured model, the scored grid, and the equilibrium baseline as quantized tiers with none of the strategies they came from',
-  missing: 'the CFR+ strategies and the pairwise checkdown matrix (data/equilibrium.json)'
+  missing: 'the full-precision CFR+ strategies at 100bb and 40bb (data/equilibrium.json)'
 };
 /* @end:only */
 /* @only:full */
 var ARTIFACT = {
-  name: 'full', file: 'index-full.html', other: 'index.html',
+  name: 'full', file: 'index.html', other: 'index-lite.html',
   /* one unbroken literal, for the reason stated in the lite block above */
   claim: 'a self-contained offline page: the measured model, the scored grid, the same quantized baseline tiers, and in data/equilibrium.json the solved strategies behind them',
   missing: ''

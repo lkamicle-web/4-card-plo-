@@ -7,7 +7,7 @@
 //
 // The load-bearing one is INERTNESS (first test below): a source with no markers must compile
 // identically under every variant. That is the v3 identity constraint (V3-PLAN §0.4a) applied to
-// the build, and it is what lets `--variant=lite` over today's shell reproduce today's index.html.
+// the build, and it is what lets `--variant=lite` over today's shell reproduce today's index-lite.html.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -195,9 +195,9 @@ test('the full manifest accepts the eq region and lite does not own it', () => {
 });
 
 // --- the variant table itself ----------------------------------------------
-test('lite is the default artifact and keeps index.html', () => {
-  assert.equal(VARIANTS.lite.out, 'index.html');
-  assert.notEqual(VARIANTS.full.out, VARIANTS.lite.out);
+test('Full is the homepage and Lite has its own offline file', () => {
+  assert.equal(VARIANTS.lite.out, 'index-lite.html');
+  assert.equal(VARIANTS.full.out, 'index.html');
 });
 
 test('lite is a subset of full, region for region — full = lite + its own payload (§5.2)', () => {
@@ -389,7 +389,7 @@ test('lite carries the METHODOLOGY §9.11 budgets, and full\'s are D9\'s — set
   assert.match(VARIANTS.full.budgetSource, /5%/);
   // the measurements the numbers were taken from must still be under them
   const bytes = (f) => readFileSync(resolve(ROOT, f)).length;
-  assert.ok(bytes('index-full.html') <= B.total, 'the artifact is over the budget set from it');
+  assert.ok(bytes('index.html') <= B.total, 'the artifact is over the budget set from it');
   assert.ok(bytes('data/equilibrium.json') <= B.eq, 'the payload is over the budget set from it');
 });
 
